@@ -40,8 +40,8 @@ const About: React.FC = () => {
 
   return (
     <section id="about" className="bg-[#D6D1C7]">
-      {/* Horizontal Scroll Section */}
-      <div ref={sectionRef} className="relative h-[200vh] bg-[#D6D1C7]">
+      {/* Horizontal Scroll Section - Increased height to allow "settling" */}
+      <div ref={sectionRef} className="relative h-[300vh] bg-[#D6D1C7]">
         {/* Single Sticky Container for both Graphic and Text to prevent jittering */}
         <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
           
@@ -73,7 +73,10 @@ const About: React.FC = () => {
             <div className="relative w-full h-full overflow-hidden z-10">
               <div 
                 className="flex will-change-transform h-full"
-                style={{ transform: `translateX(${-scrollProgress * (galleryLayouts.length - 1) * 100}vw)` }}
+                style={{ 
+                  // Finish horizontal scroll at 80% of the sticky duration
+                  transform: `translateX(${-Math.min(1, scrollProgress / 0.8) * (galleryLayouts.length - 1) * 100}vw)` 
+                }}
               >
                 {galleryLayouts.map((item, i) => (
                   <div key={i} className="flex-none w-screen h-full flex items-center justify-center px-6 md:px-24">

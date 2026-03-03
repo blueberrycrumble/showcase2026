@@ -40,7 +40,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({ onProductClick }) => {
       if (scrollContainer.scrollLeft >= halfWidth) {
         scrollContainer.scrollLeft = 0;
       } else {
-        scrollContainer.scrollLeft += 0.8;
+        scrollContainer.scrollLeft += 2.4;
       }
       animationFrameId = requestAnimationFrame(scroll);
     };
@@ -53,51 +53,32 @@ const ProductGrid: React.FC<ProductGridProps> = ({ onProductClick }) => {
   }, [filteredProducts]);
 
   return (
-    <section id="products" className="pt-12 pb-0 bg-[#F5F2EB] overflow-hidden">
-      <div className="max-w-[1800px] mx-auto px-6 md:px-12 mb-32">
+    <section id="products" className="pt-24 pb-0 bg-[#F5F2EB] overflow-hidden">
+      <div className="max-w-[1800px] mx-auto px-6 md:px-12 mb-20">
         
-        {/* Header Area - Bold & Editorial */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-12">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.4em] text-[#A8A29E] mb-6 block">Curated Selection</span>
-            <h1 className="text-6xl md:text-9xl font-serif text-[#2C2A26] leading-[0.9] tracking-tighter">
-              The <br/> Collection
-            </h1>
-          </div>
-          
-          {/* Minimal Filter */}
-          <div className="flex flex-wrap gap-8 md:gap-12 pb-4">
-            {categories.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`text-xs uppercase tracking-[0.2em] font-bold pb-2 border-b-2 transition-all duration-500 ${
-                  activeCategory === cat 
-                    ? 'border-[#2C2A26] text-[#2C2A26]' 
-                    : 'border-transparent text-[#A8A29E] hover:text-[#2C2A26]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+        {/* Header Area - Centered & Reduced */}
+        <div className="flex flex-col items-center text-center">
+          <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-[#A8A29E] mb-4 block">Curated Selection</span>
+          <h1 className="text-4xl md:text-6xl font-serif text-[#2C2A26] leading-tight tracking-tight">
+            The Collection
+          </h1>
         </div>
       </div>
 
       {/* Horizontal Scrollable Container - Full Bleed Feel */}
       <div 
         ref={scrollRef}
-        className="flex overflow-x-auto no-scrollbar gap-12 px-6 md:px-12 pb-12 cursor-grab active:cursor-grabbing"
+        className="flex overflow-x-auto no-scrollbar gap-8 px-6 md:px-12 pb-12 cursor-grab active:cursor-grabbing"
         style={{ scrollBehavior: 'auto' }}
       >
-        {filteredProducts.map(product => (
-          <div key={product.id} className="flex-none w-[80vw] md:w-[600px]">
+        {PRODUCTS.map(product => (
+          <div key={product.id} className="flex-none w-[70vw] md:w-[400px]">
             <ProductCard product={product} onClick={onProductClick} />
           </div>
         ))}
-        {/* Duplicate items for a pseudo-infinite feel - only if we have items */}
-        {filteredProducts.length > 0 && filteredProducts.map(product => (
-          <div key={`${product.id}-dup`} className="flex-none w-[80vw] md:w-[600px]">
+        {/* Duplicate items for a pseudo-infinite feel */}
+        {PRODUCTS.length > 0 && PRODUCTS.map(product => (
+          <div key={`${product.id}-dup`} className="flex-none w-[70vw] md:w-[400px]">
             <ProductCard product={product} onClick={onProductClick} />
           </div>
         ))}
